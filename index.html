@@ -804,6 +804,20 @@
       font-size: 11px; color: rgba(255,255,255,0.4);
       margin-top: 3px; font-weight: 400;
     }
+    /* Featured films: fr values match each image's width/height, so the four share one height */
+    .featured-films {
+      display: grid;
+      grid-template-columns: 1.449fr 0.709fr 0.711fr 1.42fr;
+      gap: 12px; max-width: 1120px; margin: 0 auto 52px;
+      align-items: stretch;
+    }
+    .ff-card { border-radius: var(--radius-md); overflow: hidden; background: #111; }
+    .ff-card img { width: 100%; height: auto; display: block; }
+    .ff-info { padding: 11px 14px 14px; }
+    @media (max-width: 900px) {
+      .featured-films { grid-template-columns: 1fr 1fr; }
+      .ff-card.ff-wide { grid-column: span 2; }
+    }
     .imdb-link {
       text-align: center; font-size: 15px; color: rgba(255,255,255,0.5);
       margin-top: 12px;
@@ -1297,25 +1311,32 @@
 
     </div>
 
-    <!-- Featured films - three across, native ratios, centred -->
-    <div style="display: grid; grid-template-columns: 1.1fr 0.8fr 1.1fr; gap: 12px; max-width: 1060px; margin: 0 auto 52px; align-items: center;">
-      <div style="border-radius: var(--radius-md); overflow: hidden; background: #111;">
-        <img src="graceless-age.jpg" alt="The Graceless Age - The Ballad of John Murry" loading="lazy" style="width:100%; display: block;">
-        <div style="padding: 11px 14px 14px;">
+    <!-- Featured films - four across, columns sized to each image's ratio so all share one height -->
+    <div class="featured-films">
+      <div class="ff-card ff-wide">
+        <img src="graceless-age.jpg" alt="The Graceless Age - The Ballad of John Murry" loading="lazy">
+        <div class="ff-info">
           <p class="work-thumb-title">The Graceless Age: The Ballad of John Murry</p>
           <p class="work-thumb-tag">Sound Post · Feature Documentary · In Cinemas</p>
         </div>
       </div>
-      <div style="border-radius: var(--radius-md); overflow: hidden; background: #111;">
-        <img src="north-circular.jpg" alt="North Circular" loading="lazy" style="width:100%; display: block;">
-        <div style="padding: 11px 14px 14px;">
+      <div class="ff-card">
+        <img src="hole-in-the-head.jpg" alt="Hole in the Head - a Dean Kavanagh film" loading="lazy">
+        <div class="ff-info">
+          <p class="work-thumb-title">Hole in the Head</p>
+          <p class="work-thumb-tag">Sound Design · Dir. Dean Kavanagh</p>
+        </div>
+      </div>
+      <div class="ff-card">
+        <img src="north-circular.jpg" alt="North Circular" loading="lazy">
+        <div class="ff-info">
           <p class="work-thumb-title">North Circular</p>
           <p class="work-thumb-tag">Denton Thin Line Festival · Best Sound on Screen</p>
         </div>
       </div>
-      <div style="border-radius: var(--radius-md); overflow: hidden; background: #111;">
-        <img src="notes-from-sheepland.jpeg" alt="Notes From Sheepland" loading="lazy" style="width:100%; display: block;">
-        <div style="padding: 11px 14px 14px;">
+      <div class="ff-card ff-wide">
+        <img src="notes-from-sheepland.jpeg" alt="Notes From Sheepland" loading="lazy">
+        <div class="ff-info">
           <p class="work-thumb-title">Notes From Sheepland</p>
           <p class="work-thumb-tag">Sound Post · Documentary</p>
         </div>
